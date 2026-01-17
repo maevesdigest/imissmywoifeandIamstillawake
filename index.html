@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>namisskaniellie404-source.github.io</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, serif;
+    background: #111;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  .slider-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to right, #000, #222);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .message {
+    position: absolute;
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .slide-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: #111;
+    z-index: 1;
+    transition: width 0.1s;
+  }
+
+  .slider {
+    position: absolute;
+    left: 10px;
+    width: 100px;
+    height: 100px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    cursor: grab;
+    z-index: 2;
+    user-select: none;
+    transition: background 0.3s;
+  }
+
+  .signature {
+    margin-top: 2rem;
+    font-style: italic;
+    font-size: 1.4rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="slider-container">
+  <div class="message" id="msg1">
+I have no phrase worthy of you, only this trembling attempt,
+I coded this with earnest intent and a regrettably unreliable memory—
+believing love will not insist on completeness.
+
+    <div class="signature">— ellie</div>
+  </div>
+
+  <div class="message" id="msg2">
+I carry a reverence for you that borders on disbelief, as though loving you
+were a privilege I was never meant to earn. I look at my life and still marvel
+that you stand within it, entirely real. my life feels more like itself because of you.
+nothing feels excessive; nothing feels lacking. I no longer imagine the days ahead as trials to endure.
+
+now, wherever I look and see you, I see home, I see peace, I see the life I've
+been hoping for. wherever you stand, my journey feels soft and sure.
+
+I look ahead now, and all I see is you. you are the root of my being, from which
+all my joy and strength grow. without you, no joy is full and no moment is whole.
+you are the keeper of all I value, the fulfillment of all I long for.
+in you alone is all that my heart seeks and all that my soul desires.
+
+so, my beloved Samantha, would you walk with me through all the days granted
+to us in enduring love and unwavering hope, sure and unafraid?
+  </div>
+
+  <div class="slide-text" id="slideReveal"></div>
+
+  <div class="slider" id="slider">🌙</div>
+</div>
+
+<script>
+const slider = document.getElementById('slider');
+const slideReveal = document.getElementById('slideReveal');
+const container = document.querySelector('.slider-container');
+
+let isDragging = false;
+
+slider.addEventListener('mousedown', () => isDragging = true);
+slider.addEventListener('touchstart', () => isDragging = true);
+
+document.addEventListener('mouseup', () => isDragging = false);
+document.addEventListener('touchend', () => isDragging = false);
+
+document.addEventListener('mousemove', moveSlider);
+document.addEventListener('touchmove', moveSlider);
+
+function moveSlider(e) {
+  if (!isDragging) return;
+
+  let x;
+  if (e.touches) x = e.touches[0].clientX;
+  else x = e.clientX;
+
+  const containerRect = container.getBoundingClientRect();
+  let left = Math.min(Math.max(x - slider.offsetWidth / 2, 0), containerRect.width - slider.offsetWidth);
+
+  slider.style.left = left + 'px';
+
+  // Reveal text
+  let percent = left / (containerRect.width - slider.offsetWidth);
+  slideReveal.style.width = percent * 100 + '%';
+
+  // Change icon from moon to sun halfway
+  slider.textContent = percent > 0.5 ? '☀️' : '🌙';
+}
+</script>
+
+</body>
+</html>
